@@ -1,4 +1,4 @@
-const MEMBERS_URL = "https://sciencebysketch.github.io/members/members.json";
+const MEMBERS_URL = "https://dimethylacetamide.github.io/membersFork/members.json";
 
 const statusEl = document.getElementById('membersStatus');
 const gridEl = document.getElementById('membersGrid');
@@ -55,7 +55,7 @@ function buildAvatar(member) {
             img.replaceWith(fallback);
             return;
         }
-        img.src = `https://sciencebysketch.github.io/members/${slug}.${AVATAR_EXTENSIONS[attempt]}`;
+        img.src = `https://dimethylacetamide.github.io/membersFork/${slug}.${AVATAR_EXTENSIONS[attempt]}`;
         attempt += 1;
     };
 
