@@ -5,9 +5,9 @@
    members.json (live), renders their profile, then loads
    their articles from articles-data.js (also live).
    ============================================================ */
-/*
-const MEMBERS_JSON_URL = "https://sciencebysketch.github.io/members/members.json";
-*/
+
+const MEMBERS_JSON_URL = "https://dimethylacetamide.github.io/membersFork/members.json";
+
 const AVATAR_EXTENSIONS = ["png", "jpg", "svg", "jpeg"]; 
 
 /* ---------- DOM refs ---------- */
