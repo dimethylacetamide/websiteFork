@@ -6,7 +6,7 @@
    their articles from articles-data.js (also live).
    ============================================================ */
 
-const MEMBERS_JSON_URL = "https://dimethylacetamide.github.io/membersFork/members.json";
+const MEMBERS_JSON_URL = "https://sciencebysketch.github.io/members/members.json";
 
 const AVATAR_EXTENSIONS = ["png", "jpg", "svg", "jpeg"]; 
 
@@ -81,7 +81,7 @@ function buildProfileAvatar(member) {
             container.appendChild(fallback);
             return;
         }
-        img.src = `https://dimethylacetamide.github.io/membersFork/${slug}.${AVATAR_EXTENSIONS[attempt]}`;
+        img.src = `https://sciencebysketch.github.io/members/${slug}.${AVATAR_EXTENSIONS[attempt]}`;
         attempt += 1;
     };
 
