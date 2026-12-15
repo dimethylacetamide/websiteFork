@@ -81,7 +81,7 @@ function buildProfileAvatar(member) {
             container.appendChild(fallback);
             return;
         }
-        img.src = `https://sciencebysketch.github.io/members/${slug}.${AVATAR_EXTENSIONS[attempt]}`;
+        img.src = `https://dimethylacetamide.github.io/membersFork/${slug}.${AVATAR_EXTENSIONS[attempt]}`;
         attempt += 1;
     };
 
