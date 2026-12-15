@@ -7,11 +7,11 @@
    ============================================================ */
 /*
 const MEMBERS_JSON_URL = "https://sciencebysketch.github.io/members/members.json";
-
+*/
 const AVATAR_EXTENSIONS = ["png", "jpg", "svg", "jpeg"]; 
 
 /* ---------- DOM refs ---------- */
-/*
+
 const memberEls = {
     loading: document.getElementById("memberLoading"),
     notFound: document.getElementById("memberNotFound"),
@@ -27,7 +27,7 @@ const memberEls = {
 };
 
 /* ---------- helpers ---------- */
-/*
+
 function memberShowState(state) {
     memberEls.loading.hidden = state !== "loading";
     memberEls.notFound.hidden = state !== "not-found";
@@ -61,7 +61,7 @@ function memberRoleCategory(role) {
 }
 
 /* ---------- avatar ---------- */
-/*
+
 function buildProfileAvatar(member) {
     const slug = (member.name || "").trim().toLowerCase().replace(/\s+/g, "_");
     const container = memberEls.avatar;
@@ -94,7 +94,7 @@ function buildProfileAvatar(member) {
 }
 
 /* ---------- render profile ---------- */
-/*
+
 function renderProfile(member) {
     document.title = `${member.name} — Science by Sketch`;
 
@@ -117,7 +117,7 @@ function renderProfile(member) {
 }
 
 /* ---------- render articles ---------- */
-/*
+
 function memberCardTemplate(article) {
     const tagsHtml = article.tags
         .slice(0, 4)
@@ -193,7 +193,7 @@ function renderMemberArticles(memberName) {
 }
 
 /* ---------- init ---------- */
-/*
+
 async function initMemberProfile() {
     const params = new URLSearchParams(window.location.search);
     const name = params.get("name");
