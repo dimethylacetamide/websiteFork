@@ -13,7 +13,7 @@
    is just: create the folder, add its slug to articles.json.
    ============================================================ */
 
-const ARTICLES_REPO = "dimethylacetamide/articles";
+const ARTICLES_REPO = "dimethylacetamide/articlesFork";
 const ARTICLES_BRANCH = "main";
 const ARTICLES_INDEX_FILE = "articles.json";
 
