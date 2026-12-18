@@ -3,3 +3,4 @@ Access AssetsFork navigator here: https://dimethylacetamide.github.io/assetsFork
 styles.css contains styling classes like hero
 index.html constructs the homepage of the website
 articles-data.js retrieves article data from articlesFork repository
+member.js retrieves member data from membersFork > members.json
