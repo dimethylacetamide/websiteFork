@@ -1,3 +1,8 @@
+<!-- 
+This file controls the "home" page of the website. 
+It also establishes the top header of the website with the buttons.
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -31,30 +36,37 @@
         </header>
     </site-header>
 
-    <section class="hero">
-        <div class="content">
-            <div class="scribble-wrap">
-                <img src="https://cdn.jsdelivr.net/gh/Science-by-Sketch/assets@main/scribblez_desk.svg"
-                    alt="Science by Sketch mascot" id="mascot" class="smooth-image" decoding="async" onload="this.classList.add('is-loaded')">
+    <!-- This is the big title. The one you see the moment you go to the homepage --->
+    
+        <section class="hero">
+            <div class="content">
+                <div class="scribble-wrap">
+                    <img src="https://cdn.jsdelivr.net/gh/dimethylacetamide/assets@main/scribblez_desk.svg"
+                        alt="Science by Sketch mascot" id="mascot" class="smooth-image" decoding="async" onload="this.classList.add('is-loaded')">
+                </div>
+        <!-- Mascot code above, text code below--->
+                <h1>ScienceBySketchTestingGround</h1>
+                <p class="subtitle">TopTestSubtitle</p>
+                <button class="subscribe-btn" id="openModalBtn" hidden>Subscribe to Newsletter</button>
+                <!-- <p class="coming-soon">Coming soon</p> -->
             </div>
+        </section>
 
-            <h1>ScienceBySketchTestingGround</h1>
-            <p class="subtitle">TopTestSubtitle</p>
-            <button class="subscribe-btn" id="openModalBtn" hidden>Subscribe to Newsletter</button>
-            <!-- <p class="coming-soon">Coming soon</p> -->
-        </div>
-    </section>
-
+    <!-- So this section down here is the first title of the page 
+    when you scroll down with the text and image side by side--->
+    
     <section class="mission">
         <div class="mission-inner reveal">
             <h2>TestTitle</h2>
             <p>TestText</p>
         </div>
         <div class="mission-image reveal">
-            <img src="https://cdn.jsdelivr.net/gh/Science-by-Sketch/assets@main/scribblez_art.svg"
+            <img src="https://cdn.jsdelivr.net/gh/Science-by-Sketch/assets@main/scribblez.svg"
                 alt="Illustration of Scribblez sketching a science concept" class="smooth-image" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">
         </div>
     </section>
+
+    <!-- Here's all the text in the black box for the newletter entry --->
 
     <section class="drawn-conclusions">
         <div class="dc-hero reveal">
@@ -64,7 +76,7 @@
             <newsletter-subscribe button-text="Subscribe" helper-text="One email per issue. Unsubscribe anytime.">
                 <form class="newsletter-form" id="newsletterForm" novalidate>
                     <i class="hgi-stroke hgi-mail-01 newsletter-form-icon" aria-hidden="true"></i>
-                    <input type="email" class="newsletter-email-input" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+                    <input type="email" class="newsletter-email-input" placeholder="testing@example.com" autocomplete="email" required aria-label="Email address">
                     <button type="submit" class="newsletter-submit-btn">ButtonText</button>
                 </form>
                 <div class="newsletter-status" role="status" aria-live="polite"></div>
@@ -73,6 +85,8 @@
         </div>
     </section>
 
+    <!-- This is the part with the 3 statistic number cards --->
+    
     <section class="stats">
         <div class="dc-grid">
             <div class="dc-card reveal">
@@ -93,6 +107,8 @@
         </div>
     </section>
 
+    <!-- This is the bottom text and form thing --->
+    
     <section class="volunteer" id="volunteer">
         <div class="volunteer-text reveal">
             <h2>TestHeaderBottom</h2>
