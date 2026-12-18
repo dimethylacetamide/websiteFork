@@ -256,7 +256,7 @@ h1 {
 
 .scribble-wrap img {
     width: 100%;
-    max-width: 220px;
+    max-width: 1440px;
     height: auto;
     animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards,
         idle-bob 5s ease-in-out 0.8s infinite;
