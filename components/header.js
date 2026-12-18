@@ -23,7 +23,7 @@ class SiteHeader extends HTMLElement {
         this.innerHTML = `
             <header class="site-header" id="siteHeader">
                 <div class="site-header-inner">
-                    <a href="index.html" class="site-logo" aria-label="Science by Sketch Home">Science by Sketch</a>
+                    <a href="index.html" class="site-logo" aria-label="Science by Sketch Home">sbstestingOS</a>
                     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
                         <span></span>
                         <span></span>
