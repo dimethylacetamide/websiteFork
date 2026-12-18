@@ -2,4 +2,4 @@ AssetsFork repository is the bank for the small decorative icons on the site.
 Access AssetsFork navigator here: https://dimethylacetamide.github.io/assetsFork/
 styles.css contains styling classes like hero
 index.html constructs the homepage of the website
-articles-data.js retrieves article data
+articles-data.js retrieves article data from articlesFork repository
