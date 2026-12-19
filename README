@@ -4,3 +4,4 @@ styles.css contains styling classes like hero
 index.html constructs the homepage of the website
 articles-data.js retrieves article data from articlesFork repository
 member.js retrieves member data from membersFork > members.json
+articles.json in the articlesFork repository contains the list of articles that will actually be transported to the live site
