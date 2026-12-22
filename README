@@ -8,5 +8,5 @@ articles.json in the articlesFork repository contains the list of articles that 
 
 Article data lives in articles-data.js (shared with the
 article.html reader) and loads live from each article's
-information.yml. This file only handles rendering the grid,
+information.yml. articles.js only handles rendering the grid,
 category filters, and search on articles.html.
