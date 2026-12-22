@@ -5,3 +5,8 @@ index.html constructs the homepage of the website
 articles-data.js retrieves article data from articlesFork repository
 member.js retrieves member data from membersFork > members.json
 articles.json in the articlesFork repository contains the list of articles that will actually be transported to the live site
+
+Article data lives in articles-data.js (shared with the
+article.html reader) and loads live from each article's
+information.yml. This file only handles rendering the grid,
+category filters, and search on articles.html.
