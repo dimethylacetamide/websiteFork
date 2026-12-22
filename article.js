@@ -775,66 +775,8 @@ init();
         formatBadge.style.display = "none";
     }
 
-function isImageOnly(el) {
-    if (el.querySelectorAll("img").length !== 1) return false;
-    const clone = el.cloneNode(true);
-    clone.querySelectorAll("img").forEach((img) => img.remove());
-    return clone.textContent.trim() === "";
-}
 
-function buildFigure(img, captionText) {
-    const figure = document.createElement("figure");
-    figure.className = "article-figure";
-
-    img.loading = "lazy";
-    img.decoding = "async";
-    if (img.complete && img.naturalWidth !== 0) {
-        img.classList.add("is-loaded");
-    } else {
-        img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true });
-        img.addEventListener("error", () => img.classList.add("is-loaded"), { once: true });
-    }
-
-    figure.appendChild(img);
-    const trimmed = (captionText || "").trim();
-    if (trimmed) {
-        const figcaption = document.createElement("figcaption");
-        figcaption.textContent = trimmed;
-        figure.appendChild(figcaption);
-    }
-    return figure;
-}
-
-// Case A: an element (usually a heading) that bundles one image
-// together with its own caption text in the same element.
-function convertBundledImageCaptions(container) {
-    container.querySelectorAll("h1, h2, h3, h4, h5, h6, p").forEach((el) => {
-        const img = el.querySelector("img");
-        if (!img || isImageOnly(el)) return; // pure image, handled by Case B
-        const clone = el.cloneNode(true);
-        clone.querySelectorAll("img").forEach((n) => n.remove());
-        const captionText = clone.textContent.trim();
-        if (!captionText) return;
-        el.replaceWith(buildFigure(img.cloneNode(true), captionText));
-    });
-}
-
-// Case B: a paragraph that is only an image — the very next block,
-// whatever tag it is, is always that image's caption.
-function convertAdjacentImageCaptions(container) {
-    Array.from(container.children).forEach((el) => {
-        if (!container.contains(el) || el.tagName !== "P" || !isImageOnly(el)) return;
-        const img = el.querySelector("img");
-        const next = el.nextElementSibling;
-        const figure = buildFigure(img.cloneNode(true), next ? next.textContent : "");
-        el.replaceWith(figure);
-        if (next) next.remove();
-    });
-}
-
-/* ---------- markdown rendering & embedded slideshows ---------- */
-
-function preprocessMarkdownSlideshows(markdown) {
+function preprocessMarkdownComics(markdown) {
     return markdown
         .replace(/\\?<ISSAC\s+NEWTON\s+GRAPHIC\\?>/gi, `<div class="embedded-slideshow-container" data-slideshow-path="issac-newton-slideshow"></div>`)
         .replace(/::slideshow\[([^\]]+)\]/gi, (match, path) => `<div class="embedded-slideshow-container" data-slideshow-path="${escapeHtml(path.trim())}"></div>`)
@@ -843,7 +785,7 @@ function preprocessMarkdownSlideshows(markdown) {
         .replace(/<slideshow\s+src=["']([^"']+)["']\s*\/?>/gi, (match, path) => `<div class="embedded-slideshow-container" data-slideshow-path="${escapeHtml(path.trim())}"></div>`);
 }
 
-async function resolveFolderSlides(slug, subPath) {
+async function resolveFolderComics(slug, subPath) {
     const checkImage = (url) =>
         new Promise((resolve) => {
             const img = new Image();
