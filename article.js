@@ -768,16 +768,12 @@ init();
 
 //
 
-    if (article.contentType === "slideshow") {
-        formatBadge.innerHTML = `<i class="hgi-stroke hgi-presentation-online" aria-hidden="true"></i> Slideshow`;
+    if (article.contentType === "comic") {
+        formatBadge.innerHTML = `<i class="hgi-stroke hgi-presentation-online" aria-hidden="true"></i> Comic`;
         formatBadge.style.display = "inline-flex";
     } else {
         formatBadge.style.display = "none";
     }
-
-    els.tags.innerHTML = article.tags
-        .map((tag) => `<span>${escapeHtml(tag)}</span>`)
-        .join("");
 
 function isImageOnly(el) {
     if (el.querySelectorAll("img").length !== 1) return false;
