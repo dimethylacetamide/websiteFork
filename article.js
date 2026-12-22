@@ -742,95 +742,6 @@ function init() {
 
 init();
 
-
-/* ============================================================
-   Science by Sketch — Article reader
-   ------------------------------------------------------------
-   article.html reads ?slug=..., waits for articlesReady (which
-   loads every article's information.yml — see articles-data.js),
-   fetches that article's raw article.md straight from the repo,
-   and renders it as a native, on-brand Science by Sketch page
-   using marked.js.
-   ============================================================ */
-
-const els = {
-    skeleton: document.getElementById("articleSkeleton"),
-    missing: document.getElementById("articleMissing"),
-    error: document.getElementById("articleError"),
-    errorSourceLink: document.getElementById("errorSourceLink"),
-    retryLoad: document.getElementById("retryLoad"),
-    view: document.getElementById("articleView"),
-    category: document.getElementById("articleCategory"),
-    type: document.getElementById("articleType"),
-    age: document.getElementById("articleAge"),
-    title: document.getElementById("articleTitle"),
-    description: document.getElementById("articleDescription"),
-    authorAvatar: document.getElementById("articleAuthorAvatar"),
-    authorName: document.getElementById("articleAuthorName"),
-    date: document.getElementById("articleDate"),
-    readTime: document.getElementById("articleReadTime"),
-    tags: document.getElementById("articleTags"),
-    content: document.getElementById("articleContent"),
-    // Citations dropdown (only revealed when the article ships a citations.md)
-    citations: document.getElementById("articleCitations"),
-    citationsToggle: document.getElementById("citationsToggle"),
-    citationsDropdown: document.getElementById("citationsDropdown"),
-    citationsList: document.getElementById("citationsList"),
-    sourceLink: document.getElementById("articleSourceLink"),
-};
-
-// Only one of these is ever shown at a time — see the [hidden] rule
-// in article.css that guarantees this attribute always wins.
-function showOnly(state) {
-    els.skeleton.hidden = state !== "loading";
-    els.missing.hidden = state !== "missing";
-    els.error.hidden = state !== "error";
-    els.view.hidden = state !== "ready";
-}
-
-function estimateReadTime(markdown) {
-    const plain = markdown
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ") // inline images
-        .replace(/!\[[^\]]*\]\[[^\]]*\]/g, " ") // reference images
-        .replace(/\[[^\]]*\]:\s*<[^>]*>/g, " ") // reference definitions (incl. base64 data URIs)
-        .replace(/```[\s\S]*?```/g, " ") // fenced code blocks
-        .replace(/[#>*_`~-]/g, " "); // markdown punctuation
-    const words = plain.split(/\s+/).filter(Boolean).length;
-    const minutes = Math.max(1, Math.round(words / 200));
-    return `${minutes} min read`;
-}
-
-function renderMeta(article) {
-    document.title = `${article.title} — Science by Sketch`;
-
-    els.category.textContent = article.category;
-    els.category.setAttribute("style", badgeStyle(getCategoryColor(article.category)));
-
-    if (article.type) {
-        els.type.textContent = article.type;
-        els.type.setAttribute("style", badgeStyle(getTypeColor(article.type)));
-    } else {
-        els.type.textContent = "";
-        els.type.removeAttribute("style");
-    }
-
-    if (els.age) {
-        if (article.ageLabel) {
-            els.age.textContent = article.ageLabel;
-            els.age.hidden = false;
-        } else {
-            els.age.textContent = "";
-            els.age.hidden = true;
-        }
-    }
-
-    let formatBadge = document.getElementById("articleFormatBadge");
-    if (!formatBadge) {
-        formatBadge = document.createElement("span");
-        formatBadge.id = "articleFormatBadge";
-        formatBadge.className = "article-format-badge";
-        els.type.parentNode.appendChild(formatBadge);
-    }
     if (article.contentType === "slideshow") {
         formatBadge.innerHTML = `<i class="hgi-stroke hgi-presentation-online" aria-hidden="true"></i> Slideshow`;
         formatBadge.style.display = "inline-flex";
@@ -852,14 +763,6 @@ function renderMeta(article) {
     els.sourceLink.textContent = article.contentType === "slideshow" ? "View slides on GitHub" : "View source on GitHub";
     els.errorSourceLink.href = article.sourceUrl;
 }
-
-/* ---------- image + caption clean-up ----------
-   Articles are written in a house style where a paragraph or
-   heading holding an image is ALWAYS immediately followed (or, for
-   headings, accompanied) by its caption text — never a real
-   section heading. We convert both patterns into a proper
-   <figure>/<figcaption> pair instead of showing them as a raw
-   heading or a floating italic paragraph. */
 
 function isImageOnly(el) {
     if (el.querySelectorAll("img").length !== 1) return false;
