@@ -859,8 +859,6 @@ function renderMarkdown(markdown, article) {
 
 /* ---------- slideshow carousel ---------- */
 
-let activeCarousel = null;
-
 async function resolveComicImages(article) {
     if (article.comics && article.comics.length > 0) {
         return article.comics.map((s) => resolveAssetUrl(article.slug, s));
