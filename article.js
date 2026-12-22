@@ -740,7 +740,7 @@ function init() {
     });
 }
 
-init();
+
 
 //
 
@@ -1138,3 +1138,5 @@ async function loadArticle(article) {
             showOnly("error");
         });
 }
+
+init();
