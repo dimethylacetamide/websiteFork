@@ -742,6 +742,32 @@ function init() {
 
 init();
 
+//
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//
+
     if (article.contentType === "slideshow") {
         formatBadge.innerHTML = `<i class="hgi-stroke hgi-presentation-online" aria-hidden="true"></i> Slideshow`;
         formatBadge.style.display = "inline-flex";
@@ -749,20 +775,9 @@ init();
         formatBadge.style.display = "none";
     }
 
-    els.title.textContent = article.title;
-    els.description.textContent = article.description;
-    els.authorAvatar.textContent = initials(article.author);
-    els.authorName.textContent = article.author;
-    els.date.textContent = formatDate(article.published);
-
     els.tags.innerHTML = article.tags
         .map((tag) => `<span>${escapeHtml(tag)}</span>`)
         .join("");
-
-    els.sourceLink.href = article.sourceUrl;
-    els.sourceLink.textContent = article.contentType === "slideshow" ? "View slides on GitHub" : "View source on GitHub";
-    els.errorSourceLink.href = article.sourceUrl;
-}
 
 function isImageOnly(el) {
     if (el.querySelectorAll("img").length !== 1) return false;
