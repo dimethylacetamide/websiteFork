@@ -811,50 +811,38 @@ async function resolveFolderComics(slug, subPath) {
     return discovered;
 }
 
-async function mountEmbeddedSlideshows(container, article) {
-    const placeholders = container.querySelectorAll(".embedded-slideshow-container");
+async function mountEmbeddedComics(container, article) {
+    const placeholders = container.querySelectorAll(".embedded-comic-container");
     if (!placeholders.length) return;
 
     for (const ph of placeholders) {
-        const subPath = ph.dataset.slideshowPath;
+        const subPath = ph.dataset.comicPath;
         if (!subPath) continue;
 
         try {
-            let slideUrls = [];
-            let slideshowTitle = "";
+            let comicUrls = [];
+            let comicTitle = "";
 
             // Try fetching information.yml for the embedded slideshow
             try {
                 const infoRes = await fetch(repoRawFileUrl(article.slug, `${subPath}/information.yml`), { cache: "no-store" });
                 if (infoRes.ok) {
                     const info = parseArticleYaml(await infoRes.text());
-                    slideshowTitle = info.title || "";
-                    if (Array.isArray(info.slides) && info.slides.length > 0) {
-                        slideUrls = info.slides.map((s) => repoFileUrl(article.slug, `${subPath}/${s}`));
+                    comicTitle = info.title || "";
+                    if (Array.isArray(info.comic) && info.comic.length > 0) {
+                        comicUrls = info.comic.map((s) => repoFileUrl(article.slug, `${subPath}/${s}`));
                     }
                 }
             } catch (_) {}
 
-            // Fallback for known subfolder or dynamic probe
-            if (slideUrls.length === 0) {
-                if (subPath.includes("newton")) {
-                    slideshowTitle = "Isaac Newton Graphic";
-                    slideUrls = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) =>
-                        repoFileUrl(article.slug, `${subPath}/${i}.png`)
-                    );
-                } else {
-                    slideUrls = await resolveFolderSlides(article.slug, subPath);
-                }
-            }
-
-            if (slideUrls.length > 0) {
-                createCarousel(ph, slideUrls, {
-                    title: slideshowTitle || "Embedded Slideshow",
+            if (comicUrls.length > 0) {
+                createCarousel(ph, comicUrls, {
+                    title: comicTitle || "Embedded Comic",
                     id: "embedded_" + subPath.replace(/[^a-zA-Z0-9_-]/g, "_"),
                 });
             }
         } catch (err) {
-            console.error(`Failed to mount embedded slideshow "${subPath}":`, err);
+            console.error(`Failed to mount embedded comic "${subPath}":`, err);
         }
     }
 }
@@ -865,7 +853,7 @@ function renderMarkdown(markdown, article) {
     convertBundledImageCaptions(els.content);
     convertAdjacentImageCaptions(els.content);
     if (article) {
-        mountEmbeddedSlideshows(els.content, article);
+        mountEmbeddedComics(els.content, article);
     }
 }
 
@@ -873,16 +861,11 @@ function renderMarkdown(markdown, article) {
 
 let activeCarousel = null;
 
-async function resolveSlideshowImages(article) {
-    if (article.slides && article.slides.length > 0) {
-        return article.slides.map((s) => resolveAssetUrl(article.slug, s));
+async function resolveComicImages(article) {
+    if (article.comics && article.comics.length > 0) {
+        return article.comics.map((s) => resolveAssetUrl(article.slug, s));
     }
 
-    if (article.slug === "the-cell-cycle") {
-        return [1, 2, 3, 4, 5, 6, 7].map((i) => repoFileUrl(article.slug, `${i}.png`));
-    }
-
-    // Dynamic discovery for sequentially numbered slide images
     const checkImage = (url) =>
         new Promise((resolve) => {
             const img = new Image();
@@ -909,17 +892,17 @@ async function resolveSlideshowImages(article) {
     return discovered.length > 0 ? discovered : [repoFileUrl(article.slug, "1.png")];
 }
 
-function createCarousel(container, slideUrls, options = {}) {
-    if (!slideUrls || slideUrls.length === 0) return null;
+function createCarousel(container, comicUrls, options = {}) {
+    if (!comicUrls || comicUrls.length === 0) return null;
 
     const carouselId = options.id || ("carousel_" + Math.random().toString(36).substr(2, 6));
-    const title = options.title || "Cartoon Slideshow";
+    const title = options.title || "Comic";
 
     container.innerHTML = `
         <div class="slideshow-carousel" id="${carouselId}" role="region" aria-label="${escapeHtml(title)}" tabindex="0">
             <div class="carousel-stage">
                 <div class="carousel-viewport">
-                    <img class="carousel-slide-img is-loaded" src="${slideUrls[0]}" alt="Slide 1 of ${slideUrls.length}" draggable="false" onerror="if(this.src.includes('cdn.jsdelivr.net')){this.src=this.src.replace('cdn.jsdelivr.net/gh','raw.githubusercontent.com');}">
+                    <img class="carousel-slide-img is-loaded" src="${comicUrls[0]}" alt="Slide 1 of ${comicUrls.length}" draggable="false" onerror="if(this.src.includes('cdn.jsdelivr.net')){this.src=this.src.replace('cdn.jsdelivr.net/gh','raw.githubusercontent.com');}">
                 </div>
 
                 <button type="button" class="carousel-nav-btn prev" aria-label="Previous slide" title="Previous (Left Arrow)">
@@ -937,7 +920,7 @@ function createCarousel(container, slideUrls, options = {}) {
                     </button>
 
                     <div class="carousel-dots">
-                        ${slideUrls
+                        ${comicUrls
                             .map(
                                 (_, i) =>
                                     `<button type="button" class="carousel-dot${i === 0 ? " active" : ""}" data-index="${i}" aria-label="Go to slide ${i + 1}"></button>`
@@ -951,7 +934,7 @@ function createCarousel(container, slideUrls, options = {}) {
                 </div>
 
                 <div class="carousel-thumbnails-tray">
-                    ${slideUrls
+                    ${comicUrls
                         .map(
                             (src, i) => `
                         <button type="button" class="carousel-thumb-btn${i === 0 ? " active" : ""}" data-index="${i}" aria-label="Slide ${i + 1}">
@@ -964,16 +947,6 @@ function createCarousel(container, slideUrls, options = {}) {
             </div>
         </div>
     `;
-
-    const carousel = container.querySelector(".slideshow-carousel");
-    const stage = container.querySelector(".carousel-stage");
-    const slideImg = container.querySelector(".carousel-slide-img");
-    const prevBtn = container.querySelector(".carousel-nav-btn.prev");
-    const nextBtn = container.querySelector(".carousel-nav-btn.next");
-    const prevTextBtn = container.querySelector(".btn-prev");
-    const nextTextBtn = container.querySelector(".btn-next");
-    const dotsContainer = container.querySelector(".carousel-dots");
-    const thumbnailsContainer = container.querySelector(".carousel-thumbnails-tray");
 
     // All slides in a slideshow share the exact same aspect ratio. Lock stage aspect-ratio on load.
     function applyAspectRatio() {
@@ -990,37 +963,37 @@ function createCarousel(container, slideUrls, options = {}) {
     let currentIndex = 0;
 
     function preloadAdjacent(idx) {
-        if (idx + 1 < slideUrls.length) {
+        if (idx + 1 < comicUrls.length) {
             const nextImg = new Image();
-            nextImg.src = slideUrls[idx + 1];
+            nextImg.src = comicUrls[idx + 1];
         }
         if (idx - 1 >= 0) {
             const prevImg = new Image();
-            prevImg.src = slideUrls[idx - 1];
+            prevImg.src = comicUrls[idx - 1];
         }
     }
 
     function updateSlide(newIndex, smooth = true) {
-        if (newIndex < 0 || newIndex >= slideUrls.length) return;
+        if (newIndex < 0 || newIndex >= comicUrls.length) return;
         currentIndex = newIndex;
 
         if (smooth) {
             slideImg.classList.remove("is-loaded");
             setTimeout(() => {
-                slideImg.src = slideUrls[currentIndex];
-                slideImg.alt = `Slide ${currentIndex + 1} of ${slideUrls.length}`;
+                slideImg.src = comicUrls[currentIndex];
+                slideImg.alt = `Slide ${currentIndex + 1} of ${comicUrls.length}`;
                 slideImg.classList.add("is-loaded");
             }, 100);
         } else {
-            slideImg.src = slideUrls[currentIndex];
-            slideImg.alt = `Slide ${currentIndex + 1} of ${slideUrls.length}`;
+            slideImg.src = comicUrls[currentIndex];
+            slideImg.alt = `Slide ${currentIndex + 1} of ${comicUrls.length}`;
             slideImg.classList.add("is-loaded");
         }
 
         prevBtn.disabled = currentIndex === 0;
         prevTextBtn.disabled = currentIndex === 0;
-        nextBtn.disabled = currentIndex === slideUrls.length - 1;
-        nextTextBtn.disabled = currentIndex === slideUrls.length - 1;
+        nextBtn.disabled = currentIndex === comicUrls.length - 1;
+        nextTextBtn.disabled = currentIndex === comicUrls.length - 1;
 
         dotsContainer.querySelectorAll(".carousel-dot").forEach((dot, i) => {
             dot.classList.toggle("active", i === currentIndex);
@@ -1106,7 +1079,7 @@ function createCarousel(container, slideUrls, options = {}) {
             updateSlide(0);
         } else if (e.key === "End") {
             e.preventDefault();
-            updateSlide(slideUrls.length - 1);
+            updateSlide(comicUrls.length - 1);
         }
     });
 
@@ -1127,21 +1100,21 @@ window.addEventListener("keydown", (e) => {
     }
 });
 
-function renderSlideshow(slideUrls, article) {
-    createCarousel(els.content, slideUrls, {
-        title: article?.title || "Cartoon Slideshow",
-        id: "mainSlideshowCarousel",
+function renderComic(comicUrls, article) {
+    createCarousel(els.content, comicUrls, {
+        title: article?.title || "Comic",
+        id: "mainComicCarousel",
     });
 }
 
 async function loadArticle(article) {
     showOnly("loading");
 
-    if (article.contentType === "slideshow") {
+    if (article.contentType === "comic") {
         try {
-            const slideUrls = await resolveSlideshowImages(article);
-            els.readTime.textContent = `${slideUrls.length} slide${slideUrls.length === 1 ? "" : "s"}`;
-            renderSlideshow(slideUrls, article);
+            const comicUrls = await resolveComicImages(article);
+            els.readTime.textContent = `${comicUrls.length} slide${comicUrls.length === 1 ? "" : "s"}`;
+            renderComic(comicUrls, article);
             showOnly("ready");
         } catch (err) {
             console.error("Failed to load slideshow:", err);
