@@ -1,4 +1,4 @@
-const MEMBERS_URL = "https://sciencebysketch.github.io/members/members.json";
+const MEMBERS_URL = "https://dimethylacetamide.github.io/membersFork/members.json";
 
 const statusEl = document.getElementById('membersStatus');
 const gridEl = document.getElementById('membersGrid');
